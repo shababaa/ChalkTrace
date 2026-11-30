@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chalktrace"
+version = "0.1.0"
+description = "Local lecture video retrieval, starting with timestamped transcripts and keyframes"
+requires-python = ">=3.10,<3.14"
+dependencies = ["numpy>=1.26,<3", "opencv-python-headless>=4.9,<5"]
+
+[project.optional-dependencies]
+ml = ["faster-whisper>=1.0,<2", "sentence-transformers>=3,<6"]
+dev = ["pytest>=8,<10"]
+
+[project.scripts]
+chalktrace = "chalktrace.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
